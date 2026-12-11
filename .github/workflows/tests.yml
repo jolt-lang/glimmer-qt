@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # release.yml runs these checks against a version tag.
+  workflow_call:
 jobs:
   test:
     strategy:
