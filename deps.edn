@@ -1,8 +1,8 @@
 {:paths ["src"]
  ;; glimmer-qt needs glimmer's backend lifecycle seam (#13, see LIFECYCLE.md).
  :deps {jolt-lang/glimmer {:git/url "https://github.com/jolt-lang/glimmer"
-                           :git/tag "v0.1.8"
-                           :git/sha "7f00d14d1b3c6239638d03780006c4a76fca379f"}}
+                           :git/tag "v0.2.2"
+                           :git/sha "3fd4035693da0547d44780f719c998671e44a7bf"}}
  :aliases {:counter {:extra-paths ["examples"] :main-opts ["-m" "glimmer-qt.counter"]}
            :hello {:extra-paths ["examples"] :main-opts ["-m" "glimmer-qt.hello"]}
            :dialogs-test {:extra-paths ["test"] :main-opts ["-m" "glimmer-qt.dialogs-test"]}
