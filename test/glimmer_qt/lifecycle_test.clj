@@ -86,7 +86,7 @@
         subtree (r/atom "child")
         conditional (r/atom "conditional")
         calls (atom []) old-button (atom nil) old-entry (atom nil)
-        old-leaf (atom nil) old-b (atom nil)
+        old-static (atom nil) old-leaf (atom nil) old-b (atom nil)
         child (fn [] [:label {:id "subtree" :label @subtree}])
         root (fn []
                (let [{:keys [n extra show tag rows]} @state]
@@ -94,7 +94,9 @@
                   [:button (merge {:id "button"}
                                   (when extra {:label (str @conditional n) :highlighted true
                                                :sensitive false :margin 9 :on-click #(swap! calls conj n)}))]
-                  [:entry {:id "entry" :text "controlled"}]
+                  ;; The handler closes over n, so each render patches the element.
+                  [:entry {:id "entry" :text "controlled" :on-change (fn [_] n)}]
+                  [:entry {:id "static-entry" :text "controlled"}]
                   [tag {:id "leaf" :label "leaf"}]
                   [:hbox {:id "rows"}
                    (for [key rows] [:label {:key key :id (name key) :label (name key)}])]
@@ -103,6 +105,7 @@
                 [(fn []
                    (reset! old-button (widget "button"))
                    (reset! old-entry (widget "entry"))
+                   (reset! old-static (widget "static-entry"))
                    (reset! old-leaf (widget "leaf"))
                    (reset! old-b (widget "b"))
                    (q/emit-signal @old-button "clicked")
@@ -112,10 +115,12 @@
                    (q/emit-signal @old-button "clicked")
                    (check! (= [0 1] @calls) "Handler closure refreshed")
                    (q/set-string @old-entry "text" "unaccepted user edit")
+                   (q/set-string @old-static "text" "user edit")
                    (swap! state assoc :n 2 :extra false :tag :button :rows [:c :b :d] :show false))
                  (fn []
                    (check! (= @old-entry (widget "entry")) "Controlled entry reused")
-                   (check! (= "controlled" (q/read-property @old-entry "text")) "Controlled prop restored even when unchanged")
+                   (check! (= "controlled" (q/read-property @old-entry "text")) "Controlled prop restored when its element is patched")
+                   (check! (= "user edit" (q/read-property @old-static "text")) "Unchanged element is skipped")
                    (check! (= "" (q/read-property @old-button "text")) "Removed string prop resets")
                    (check! (= false (q/read-property @old-button "highlighted")) "Removed bool prop resets")
                    (check! (= true (q/read-property @old-button "enabled")) "Removed sensitivity resets")
