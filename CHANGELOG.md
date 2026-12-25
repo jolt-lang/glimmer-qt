@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-24
+
+### Changed
+
+- glimmer is pinned to v0.2.5. Its reconciler skips an element whose hiccup
+  equals the last render's, so a controlled `:text`, `:checked` or `:value` is
+  no longer reapplied over a native edit when nothing on that element changed.
+  It is still reapplied when any prop or handler on it did. (#9)
+- The release workflow leaves a release made by hand for a tag as it is. (#7)
+
 ## [0.1.1] - 2026-11-12
 
 ### Changed

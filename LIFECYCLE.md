@@ -143,8 +143,12 @@ current signal; the engine still owns those objects until deletion or session
 closure. Keyed children retain identity and move in place. Tag replacement
 creates a fresh handle and disposes the previous subtree. Prop removal restores
 documented defaults from the widget spec; handler replacement changes the
-single current managed handler. Controlled text is reapplied even when the
-prop has not changed, while equal native writes preserve cursor/selection.
+single current managed handler. A render that changes any part of an element
+reapplies its `:text`, `:checked` and `:value` even when those props are the
+same, while equal native writes preserve cursor/selection. Glimmer skips an
+element whose hiccup equals the last render's, so its native state is left alone.
+An inline `fn` handler that closes over values from the render is new each time,
+so its element is patched on every render.
 
 Unexpected native destruction of a registered widget or mount point fails the
 session closed: subscriptions are abandoned immediately and the remaining

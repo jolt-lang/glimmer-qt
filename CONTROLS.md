@@ -28,8 +28,10 @@ progress on the local macOS Qt build. It defaults to offscreen input testing.
 
 `:button` keeps one native click relay and refreshes `:on-click` on each render.
 `:checkable`, `:checked`, `:sensitive` (enabled), and `:highlighted` are booleans.
-A user click toggles a checkable button; a subsequent render restores the supplied
-`:checked` value, even if it equals the previous render. Prop writes never click.
+A user click toggles a checkable button; the next render that changes any of the
+button's props or handlers restores the supplied `:checked` value, even if that
+value is the same. A render that leaves the whole element equal skips it. Prop
+writes never click.
 `:mode` is `"normal"`, `"good"`, or `"bad"`; the latter two use mint/red accents.
 Hover, pressed, disabled, checked and keyboard-focus states are styled separately.
 
